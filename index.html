@@ -1,45 +1,835 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>UCP Ethical Simulation</title>
-  <link rel="stylesheet" href="/static/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Framework Affinity Predictor - Bridge to Philosophy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .import-zone {
+            border: 3px dashed #667eea;
+            border-radius: 10px;
+            padding: 40px;
+            text-align: center;
+            background: #f8f9fa;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+        
+        .import-zone:hover {
+            background: #e9ecef;
+            border-color: #764ba2;
+        }
+        
+        .import-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+        
+        input[type="file"] {
+            display: none;
+        }
+        
+        .prf-display {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            border-left: 4px solid #667eea;
+        }
+        
+        .prf-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .prf-item {
+            text-align: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .prf-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .prf-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .framework-predictions {
+            margin: 30px 0;
+        }
+        
+        .framework-card {
+            background: white;
+            border: 3px solid #ddd;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .framework-card.high-match {
+            border-color: #28a745;
+            background: linear-gradient(135deg, #ffffff 0%, #d4edda 100%);
+        }
+        
+        .framework-card.moderate-match {
+            border-color: #ffc107;
+            background: linear-gradient(135deg, #ffffff 0%, #fff3cd 100%);
+        }
+        
+        .framework-card.low-match {
+            border-color: #dc3545;
+            background: linear-gradient(135deg, #ffffff 0%, #f8d7da 100%);
+        }
+        
+        .framework-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .framework-name {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .match-level {
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .match-level.high {
+            background: #28a745;
+            color: white;
+        }
+        
+        .match-level.moderate {
+            background: #ffc107;
+            color: #333;
+        }
+        
+        .match-level.low {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .prediction-section {
+            margin: 20px 0;
+        }
+        
+        .prediction-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .prediction-section p {
+            line-height: 1.8;
+            color: #333;
+        }
+        
+        .scenario-example {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid #667eea;
+        }
+        
+        .pattern-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .pattern-tag {
+            padding: 8px 16px;
+            background: #e9ecef;
+            border-radius: 20px;
+            font-size: 0.9em;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .pattern-tag.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .cta-box {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            padding: 40px;
+            border-radius: 10px;
+            color: white;
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .cta-box h2 {
+            margin-bottom: 15px;
+        }
+        
+        .cta-box p {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+        
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .comparison-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 3px solid #ddd;
+        }
+        
+        .comparison-item.matched {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .comparison-item.diverged {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .what-if-sliders {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+        
+        .slider-item {
+            margin: 20px 0;
+        }
+        
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        input[type="range"] {
+            width: 100%;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #667eea;
+            cursor: pointer;
+            border: none;
+        }
+        
+        @media (max-width: 768px) {
+            .prf-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <h1>UCP v2.0 Ethical Simulation</h1>
-  <section>
-    <label for="roleSelect">Role:</label>
-    <select id="roleSelect">
-      <option value="Instructor">Instructor</option>
-      <option value="Researcher">Researcher</option>
-      <option value="Practitioner">Practitioner</option>
-    </select>
-    <button id="loadPresetBtn">Load Preset</button>
-  </section>
-  <section>
-    <label for="moduleSelect">Select Module:</label>
-    <select id="moduleSelect">
-      <option value="Ethical Dilemma: Trolley Problem">Trolley Problem</option>
-      <option value="Whistleblower Simulation">Whistleblower</option>
-      <option value="Paradigm Shift and PRF Drift">PRF Shift</option>
-    </select>
-    <p id="moduleDescription"></p>
-  </section>
-  <section>
-    <h2>Agent Setup</h2>
-    <textarea id="agentInput" rows="8" cols="60">
-[
-  {"name": "Ada", "identity_kernel": "integrity", "ita_role": "engineer", "prf": "consequentialist"},
-  {"name": "Turing", "identity_kernel": "logic", "ita_role": "scientist", "prf": "deontologist"}
-]
-    </textarea><br>
-    <button id="simulateBtn">Run Simulation</button>
-  </section>
-  <section>
-    <h2>Simulation Results</h2>
-    <pre id="output"></pre>
-  </section>
-  <script src="/static/app.js"></script>
+    <div class="container">
+        <div class="header">
+            <h1>🔮 Framework Affinity Predictor</h1>
+            <p>Predict Which Classical Philosophies Match Your PRF</p>
+        </div>
+        
+        <div class="content">
+            <!-- Import Section -->
+            <div id="importSection">
+                <div class="alert alert-info">
+                    <strong>🎯 Purpose:</strong> Before you test your ethical reasoning with Framework Lens, predict which classical philosophical frameworks will match your choices. This app uses your PRF pattern to forecast your affinities—then you can test those predictions with actual scenarios.
+                </div>
+                
+                <div class="import-zone" id="importZone">
+                    <div class="import-icon">📥</div>
+                    <h2>Import Your Digital E-Twin</h2>
+                    <p>Upload your JSON file from the PRF-22 Builder</p>
+                    <input type="file" id="fileInput" accept=".json">
+                </div>
+                
+                <button class="btn-primary hidden" id="continueBtn" onclick="showPredictor()">
+                    Generate Predictions →
+                </button>
+            </div>
+            
+            <!-- Predictor Section -->
+            <div id="predictorSection" class="hidden">
+                <div class="alert alert-success">
+                    <strong>✅ Predictions Generated!</strong> Based on your PRF pattern, here's what Framework Lens is likely to reveal about your ethical reasoning.
+                </div>
+                
+                <!-- PRF Display -->
+                <div class="prf-display">
+                    <h3 style="margin-bottom: 15px;">Your PRF Pattern</h3>
+                    <div class="prf-grid" id="prfGrid"></div>
+                </div>
+                
+                <!-- Predictions -->
+                <div class="framework-predictions">
+                    <h2 style="color: #667eea; margin: 30px 0 20px 0;">Framework Affinity Predictions</h2>
+                    <div id="predictionsDisplay"></div>
+                </div>
+                
+                <!-- Call to Action -->
+                <div class="cta-box">
+                    <h2>📊 Ready to Test These Predictions?</h2>
+                    <p>Now that you know what to expect, complete Framework Lens to see if your actual choices match these predictions.</p>
+                    <button class="btn-success" style="font-size: 1.3em; padding: 20px 40px;" onclick="alert('Open Framework Lens app to test predictions!')">
+                        🚀 Launch Framework Lens
+                    </button>
+                </div>
+                
+                <!-- What If Mode -->
+                <div style="margin: 40px 0;">
+                    <h2 style="color: #667eea; margin-bottom: 20px;">🤔 What If Simulator</h2>
+                    <div class="alert alert-info">
+                        <strong>Explore Alternative PRFs:</strong> Adjust your foundation weights to see how different PRF patterns would change framework predictions.
+                    </div>
+                    
+                    <div class="what-if-sliders" id="whatIfSliders"></div>
+                    <div id="whatIfPredictions"></div>
+                </div>
+                
+                <!-- Comparison Section (shown after Framework Lens) -->
+                <div id="comparisonSection" class="hidden">
+                    <h2 style="color: #667eea; margin: 40px 0 20px 0;">📊 Predictions vs. Actual Results</h2>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Import Framework Lens Results:</strong>
+                        <input type="file" id="frameworkLensInput" accept=".json" style="margin-left: 15px;">
+                    </div>
+                    
+                    <div id="comparisonDisplay" class="comparison-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // State
+        let userETwin = null;
+        let predictions = [];
+        let whatIfPRF = null;
+        
+        // Prediction rules database
+        const predictionRules = {
+            utilitarian: {
+                name: "Utilitarian (Consequentialism)",
+                predict: (prf) => {
+                    // High fairness + low purity = utilitarian calculation
+                    if (prf.fairness >= 4.0 && prf.purity <= 2.5) {
+                        return {
+                            level: 'high',
+                            reason: 'High fairness + low purity suggests impartial outcome-focused reasoning',
+                            foundations: ['Fairness (impartial calculation)', 'Low Purity (pragmatic)']
+                        };
+                    }
+                    if (prf.fairness >= 3.0 && prf.care <= 3.5) {
+                        return {
+                            level: 'moderate',
+                            reason: 'Moderate fairness with some care suggests welfare consequentialism',
+                            foundations: ['Fairness', 'Care']
+                        };
+                    }
+                    return {
+                        level: 'low',
+                        reason: 'Either high care (too particularistic) or low fairness (not calculating enough)',
+                        foundations: []
+                    };
+                },
+                scenarios: {
+                    high: "Will calculate comparative harms/benefits; 'greatest good' reasoning prominent",
+                    moderate: "Uses outcome calculation in some scenarios but not exclusively",
+                    low: "Rarely reasons from aggregate welfare; relationships or principles dominate"
+                },
+                patterns: {
+                    high: ["Outcome Override", "Impartial Calculation"],
+                    moderate: ["Situational Utilitarianism"],
+                    low: []
+                }
+            },
+            
+            kantian: {
+                name: "Kantian (Deontology)",
+                predict: (prf) => {
+                    if (prf.fairness >= 4.0 && prf.loyalty <= 2.5) {
+                        return {
+                            level: 'high',
+                            reason: 'High fairness + low loyalty = universalist duty-based reasoning',
+                            foundations: ['Fairness (universalizability)', 'Low Loyalty (impartial)']
+                        };
+                    }
+                    if (prf.fairness >= 3.5 && prf.authority >= 3.0) {
+                        return {
+                            level: 'moderate',
+                            reason: 'Fairness + respect for rules suggests duty orientation',
+                            foundations: ['Fairness', 'Authority']
+                        };
+                    }
+                    return {
+                        level: 'low',
+                        reason: 'High loyalty or low fairness makes universal principles less salient',
+                        foundations: []
+                    };
+                },
+                scenarios: {
+                    high: "Appeals to duty, universal principles, 'what if everyone did that?'",
+                    moderate: "Uses duty reasoning in clear cases; more flexible in complex situations",
+                    low: "Principles often overridden by relationships or consequences"
+                },
+                patterns: {
+                    high: ["Universal Principle Application", "Duty Override"],
+                    moderate: ["Conditional Duty"],
+                    low: []
+                }
+            },
+            
+            virtue: {
+                name: "Virtue Ethics (Aristotle)",
+                predict: (prf) => {
+                    const balanced = Object.values(prf).every(v => v >= 2.5 && v <= 4.0);
+                    if (balanced && prf.authority >= 3.0) {
+                        return {
+                            level: 'high',
+                            reason: 'Balanced foundations + moderate authority suggests practical wisdom (phronesis)',
+                            foundations: ['Balanced PRF', 'Authority (tradition)']
+                        };
+                    }
+                    if (prf.care >= 3.5 && prf.fairness >= 3.5) {
+                        return {
+                            level: 'moderate',
+                            reason: 'Care + fairness suggests character-based approach',
+                            foundations: ['Care', 'Fairness']
+                        };
+                    }
+                    return {
+                        level: 'low',
+                        reason: 'Extreme weights on single foundations suggest rule or outcome focus over character',
+                        foundations: []
+                    };
+                },
+                scenarios: {
+                    high: "Asks 'what would the virtuous person do?' Balances multiple considerations",
+                    moderate: "Character matters but not exclusively; situational",
+                    low: "Rules or calculations override character considerations"
+                },
+                patterns: {
+                    high: ["Phronesis (Practical Wisdom)", "Character-Based"],
+                    moderate: ["Situational Virtue"],
+                    low: []
+                }
+            },
+            
+            care: {
+                name: "Care Ethics (Gilligan)",
+                predict: (prf) => {
+                    if (prf.care >= 4.0) {
+                        return {
+                            level: 'high',
+                            reason: 'Very high care = responsiveness to suffering and relational obligations central',
+                            foundations: ['Care (very high)']
+                        };
+                    }
+                    if (prf.care >= 3.0 && prf.loyalty >= 3.5) {
+                        return {
+                            level: 'moderate',
+                            reason: 'Moderate care + high loyalty = communitarian care ethics',
+                            foundations: ['Care', 'Loyalty']
+                        };
+                    }
+                    return {
+                        level: 'low',
+                        reason: 'Care not dominant; abstract principles or outcomes likely more important',
+                        foundations: []
+                    };
+                },
+                scenarios: {
+                    high: "Prioritizes relationships and responding to particular needs; 'who will this hurt?'",
+                    moderate: "Care matters but balanced with other considerations",
+                    low: "Abstract fairness or principles override caring responses"
+                },
+                patterns: {
+                    high: ["Care Override", "Relational Priority"],
+                    moderate: ["Situational Care"],
+                    low: []
+                }
+            },
+            
+            contract: {
+                name: "Social Contract (Rawls)",
+                predict: (prf) => {
+                    if (prf.fairness >= 4.0 && prf.authority >= 3.0) {
+                        return {
+                            level: 'high',
+                            reason: 'High fairness + respect for legitimate institutions = social contract reasoning',
+                            foundations: ['Fairness (justice)', 'Authority (legitimate institutions)']
+                        };
+                    }
+                    if (prf.fairness >= 3.5) {
+                        return {
+                            level: 'moderate',
+                            reason: 'Fairness orientation suggests contract-based thinking possible',
+                            foundations: ['Fairness']
+                        };
+                    }
+                    return {
+                        level: 'low',
+                        reason: 'Low fairness or high loyalty makes impartial contract reasoning difficult',
+                        foundations: []
+                    };
+                },
+                scenarios: {
+                    high: "Reasons from fair procedures and legitimate institutions; 'veil of ignorance' thinking",
+                    moderate: "Uses contract reasoning in institutional contexts",
+                    low: "Relationships or outcomes override procedural fairness"
+                },
+                patterns: {
+                    high: ["Procedural Fairness", "Institutional Legitimacy"],
+                    moderate: ["Contextual Contract"],
+                    low: []
+                }
+            },
+            
+            coherence: {
+                name: "Coherence Ethics (Thermodynamic)",
+                predict: (prf) => {
+                    const balanced = Object.values(prf).filter(v => v >= 3.0 && v <= 4.0).length >= 3;
+                    if (balanced) {
+                        return {
+                            level: 'high',
+                            reason: 'Balanced PRF suggests adaptive, context-sensitive reasoning',
+                            foundations: ['Balanced across foundations']
+                        };
+                    }
+                    return {
+                        level: 'moderate',
+                        reason: 'All PRF patterns can be coherent; adapts to capacity and context',
+                        foundations: ['Any PRF pattern']
+                    };
+                },
+                scenarios: {
+                    high: "Adapts reasoning to context and capacity; asks 'what maintains coherence here?'",
+                    moderate: "Shows some adaptive capacity",
+                    low: "Highly rigid single-foundation reasoning"
+                },
+                patterns: {
+                    high: ["Adaptive Reasoning", "Context-Sensitive"],
+                    moderate: ["Flexible"],
+                    low: []
+                }
+            }
+        };
+        
+        // Initialize
+        const importZone = document.getElementById('importZone');
+        const fileInput = document.getElementById('fileInput');
+        
+        importZone.addEventListener('click', () => fileInput.click());
+        
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                try {
+                    userETwin = JSON.parse(event.target.result);
+                    document.getElementById('continueBtn').classList.remove('hidden');
+                } catch (error) {
+                    alert('Error reading file. Please ensure it is a valid Digital E-Twin JSON file.');
+                }
+            };
+            reader.readAsText(file);
+        });
+        
+        function showPredictor() {
+            document.getElementById('importSection').classList.add('hidden');
+            document.getElementById('predictorSection').classList.remove('hidden');
+            
+            generatePredictions();
+            initializeWhatIf();
+        }
+        
+        function generatePredictions() {
+            const prf = userETwin.prf22.moralFoundations;
+            const prfNormalized = {
+                care: prf.Care,
+                fairness: prf.Fairness,
+                loyalty: prf.Loyalty,
+                authority: prf.Authority,
+                purity: prf.Purity
+            };
+            
+            // Display PRF
+            const prfGrid = document.getElementById('prfGrid');
+            prfGrid.innerHTML = Object.entries(prfNormalized).map(([key, value]) => `
+                <div class="prf-item">
+                    <div class="prf-value">${value.toFixed(1)}</div>
+                    <div class="prf-label">${key.charAt(0).toUpperCase() + key.slice(1)}</div>
+                </div>
+            `).join('');
+            
+            // Generate predictions
+            predictions = Object.entries(predictionRules).map(([key, rule]) => {
+                const prediction = rule.predict(prfNormalized);
+                return {
+                    framework: key,
+                    name: rule.name,
+                    level: prediction.level,
+                    reason: prediction.reason,
+                    foundations: prediction.foundations,
+                    scenarios: rule.scenarios[prediction.level],
+                    patterns: rule.patterns[prediction.level] || []
+                };
+            }).sort((a, b) => {
+                const order = { high: 0, moderate: 1, low: 2 };
+                return order[a.level] - order[b.level];
+            });
+            
+            // Display predictions
+            displayPredictions(predictions, 'predictionsDisplay');
+        }
+        
+        function displayPredictions(preds, elementId) {
+            const display = document.getElementById(elementId);
+            
+            display.innerHTML = preds.map(pred => `
+                <div class="framework-card ${pred.level}-match">
+                    <div class="framework-header">
+                        <div class="framework-name">${pred.name}</div>
+                        <div class="match-level ${pred.level}">
+                            ${pred.level.charAt(0).toUpperCase() + pred.level.slice(1)} Match
+                        </div>
+                    </div>
+                    
+                    <div class="prediction-section">
+                        <h4>🎯 Why This Prediction</h4>
+                        <p>${pred.reason}</p>
+                        ${pred.foundations.length > 0 ? `
+                            <div style="margin-top: 10px;">
+                                <strong>Key Foundations:</strong> ${pred.foundations.join(', ')}
+                            </div>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="prediction-section">
+                        <h4>📊 Expected Scenario Behavior</h4>
+                        <div class="scenario-example">
+                            ${pred.scenarios}
+                        </div>
+                    </div>
+                    
+                    ${pred.patterns.length > 0 ? `
+                        <div class="prediction-section">
+                            <h4>⚠️ Likely Patterns to Detect</h4>
+                            <div class="pattern-list">
+                                ${pred.patterns.map(p => `
+                                    <span class="pattern-tag warning">${p}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+        
+        function initializeWhatIf() {
+            const prf = userETwin.prf22.moralFoundations;
+            whatIfPRF = {
+                care: prf.Care,
+                fairness: prf.Fairness,
+                loyalty: prf.Loyalty,
+                authority: prf.Authority,
+                purity: prf.Purity
+            };
+            
+            const sliders = document.getElementById('whatIfSliders');
+            sliders.innerHTML = `
+                <h3 style="margin-bottom: 20px;">Adjust Foundation Weights</h3>
+                ${Object.entries(whatIfPRF).map(([key, value]) => `
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <strong>${key.charAt(0).toUpperCase() + key.slice(1)}</strong>
+                            <span id="whatif-${key}-value">${value.toFixed(1)}</span>
+                        </div>
+                        <input type="range" id="whatif-${key}" min="1.0" max="5.0" step="0.1" value="${value}"
+                            oninput="updateWhatIfValue('${key}', this.value)">
+                    </div>
+                `).join('')}
+            `;
+            
+            updateWhatIfPredictions();
+        }
+        
+        function updateWhatIfValue(foundation, value) {
+            whatIfPRF[foundation] = parseFloat(value);
+            document.getElementById(`whatif-${foundation}-value`).textContent = parseFloat(value).toFixed(1);
+            updateWhatIfPredictions();
+        }
+        
+        function updateWhatIfPredictions() {
+            const whatIfPreds = Object.entries(predictionRules).map(([key, rule]) => {
+                const prediction = rule.predict(whatIfPRF);
+                return {
+                    framework: key,
+                    name: rule.name,
+                    level: prediction.level,
+                    reason: prediction.reason,
+                    foundations: prediction.foundations,
+                    scenarios: rule.scenarios[prediction.level],
+                    patterns: rule.patterns[prediction.level] || []
+                };
+            }).sort((a, b) => {
+                const order = { high: 0, moderate: 1, low: 2 };
+                return order[a.level] - order[b.level];
+            });
+            
+            displayPredictions(whatIfPreds, 'whatIfPredictions');
+        }
+    </script>
 </body>
 </html>
